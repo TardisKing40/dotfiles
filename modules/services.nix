@@ -28,4 +28,5 @@
 	    ];
     };
     services.flathub.enable = true;
+    services.tailscale.enable = true;
 }
