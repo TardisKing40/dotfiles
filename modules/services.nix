@@ -27,4 +27,5 @@
 	    "0 * * * * > /home/*/.zsh_history"
 	    ];
     };
+    services.flathub.enable = true;
 }
