@@ -2,4 +2,5 @@
 
 {
     time.timeZone = "Australia/Sydney";
+    time.hardwareClockInLocalTime = true;
 }
