@@ -2,15 +2,7 @@
 
 {
     services.libinput.enable = true;
-    services.greetd = {
-        enable = true;
-        settings = {
-            default_session = {
-                user = "greeter";
-                command = "${pkgs.tuigreet}/bin/tuigreet --cmd startplasma-wayland";
-            };
-        };
-    };
+    services.displayManager.ly.enable = true;
     security.pam = {
         services.greetd.u2fAuth = true;
         u2f.enable = true;
