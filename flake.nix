@@ -7,10 +7,11 @@
     };
 
     outputs = { self, nixpkgs, home-manager, ... }: {
-        nixosConfigurations.twodis-nix = nixpkgs.lib.nixosSystem {
+        nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
             system = "x86_64-linux";
             modules = [
                 ./configuration.nix
+		./hosts/laptop
                 home-manager.nixosModules.home-manager
                 {
                     home-manager = {
@@ -26,12 +27,16 @@
             system = "x86_64-linux";
             modules = [
                 ./configuration.nix
-                home-manager = {
-                    useGlobalPks = true;
-                    useUserPackages = true;
-                    users.twodis = import ./home;
-                    backupFileExtension = "backup";
-                };
+		./hosts/desktop
+		home-manager.nixosModules.home-manager
+                {
+		    home-manager = {
+                        useGlobalPkgs = true;
+                        useUserPackages = true;
+                        users.twodis = import ./home;
+                        backupFileExtension = "backup";
+                    };
+                }
             ];
         };
     };

@@ -2,7 +2,6 @@
 
 {
     networking = {
-        hostName = "twodis-nix";
         networkmanager.enable = true;
     };
 }
