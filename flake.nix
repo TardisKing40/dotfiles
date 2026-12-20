@@ -22,5 +22,17 @@
                 }
             ];
         };
+        nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            modules = [
+                ./configuration.nix
+                home-manager = {
+                    useGlobalPks = true;
+                    useUserPackages = true;
+                    users.twodis = import ./home;
+                    backupFileExtension = "backup";
+                };
+            ];
+        };
     };
 }
