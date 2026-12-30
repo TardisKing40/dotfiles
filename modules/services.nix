@@ -20,5 +20,4 @@
     services.flatpak.enable = true;
     services.tailscale.enable = true;
     services.syncthing.enable = true;
-    services.syncthing.user = "twodis";
 }
